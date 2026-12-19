@@ -1,0 +1,3 @@
+{"T":7,"raw":"certified_by_route_relaxation","t_ms":43.519794,"query_ms":34.237474,"lo":8,"hi":9,"nodes":253,"max_k":8,"hk_calls":156951,"routes":[]}
+{"T":8,"raw":"undecided_timeout","t_ms":30101.592215,"query_ms":30056.308972,"lo":8,"hi":9,"nodes":229376,"max_k":9,"hk_calls":234061250,"routes":[]}
+{"fp":"ebc1fef4c3965061","lo":8,"hi":9,"term":"undecided_timeout_postcheck","prep_ms":9.281941,"elapsed_ms":30101.677554,"rss_mib":38.75}

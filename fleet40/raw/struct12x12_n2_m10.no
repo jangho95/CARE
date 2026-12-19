@@ -1,0 +1,1 @@
+{"T":19,"raw":"unsat","decision":"unsat","cost":-1,"lo":0,"hi":19,"vars":6571,"clauses":28291,"build_ms":2.678757,"solve_ms":15.396871,"extract_ms":0,"validate_ms":0,"accept_ms":18.091767,"total_ms":18.392123,"rss_mib":12.765625,"path":[]}

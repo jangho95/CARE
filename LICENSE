@@ -1,0 +1,16 @@
+CARE
+
+Copyright (c) 2026 JangHo Seo and Joonwoo Lee, Kyungpook National University.
+All rights reserved for the authors' original materials.
+
+Third-party components
+
+The LaCAM2 sources under third_party/lacam2 are copyright (c) 2023
+Keisuke Okumura. The MIT license is included in third_party/lacam2/LICENCE.txt.
+
+The DRAT-trim checker under fleet40/proofs/src is distributed with its
+original copyright and permission notice in fleet40/proofs/src/LICENSE.txt.
+
+The grid maps under data/movingai-mapf come from the Moving AI Lab MAPF
+benchmarks. See Nathan R. Sturtevant, Benchmarks for Grid-Based Pathfinding,
+IEEE Transactions on Computational Intelligence and AI in Games, 2012.

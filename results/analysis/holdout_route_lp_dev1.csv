@@ -1,0 +1,2 @@
+map,seed,win,U,L_root,T,exact_route_outcome,gap_expected,lp_outcome,distance_ms,build_ms,solve_ms,status,variables,constraints
+warehouse,10000,0,43,42,42,relaxation_feasible,feasible,feasible,66.715162,57.309711,262.125118,0,50400,52900

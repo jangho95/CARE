@@ -1,0 +1,1 @@
+{"T":9,"raw":"solve_timeout","decision":"unknown","cost":-1,"lo":7,"hi":10,"vars":220007,"clauses":938065,"build_ms":123.358727,"solve_ms":59973.458465,"extract_ms":0,"validate_ms":0,"accept_ms":60097.375971,"total_ms":60116.816769,"rss_mib":326.7578125,"path":[]}

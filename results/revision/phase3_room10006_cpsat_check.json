@@ -1,0 +1,33 @@
+{
+  "instance": "room_s10006_w1",
+  "T15": {
+    "raw_outcome": "certified_by_route_relaxation",
+    "effective_outcome": "certified_by_route_relaxation",
+    "cpsat_status": "INFEASIBLE",
+    "stopped_in_presolve": 0,
+    "build_ms": 4.613454999343958,
+    "solve_ms": 38.93022500051302,
+    "verify_ms": 0.0010219991963822395,
+    "total_ms": 43.85647399976733,
+    "cpsat_wall_ms": 36.731623000000006,
+    "num_vars": 671,
+    "num_arcs": 586,
+    "conflicts": 0,
+    "branches": 1292
+  },
+  "T16": {
+    "raw_outcome": "relaxation_feasible",
+    "effective_outcome": "relaxation_feasible",
+    "cpsat_status": "OPTIMAL",
+    "stopped_in_presolve": 0,
+    "build_ms": 1.9993820023955777,
+    "solve_ms": 28.118804999394342,
+    "verify_ms": 0.3001510012836661,
+    "total_ms": 30.444838001130847,
+    "cpsat_wall_ms": 28.051006000000005,
+    "num_vars": 702,
+    "num_arcs": 612,
+    "conflicts": 1,
+    "branches": 5251
+  }
+}

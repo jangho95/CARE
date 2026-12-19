@@ -1,0 +1,106 @@
+# Scaling grids config manifest (v3.26) -- performance report, NOT a gate
+
+[maps sha256]
+c8d1b2f24788ed6bd1ccf45065b96b4ce82d65f88c72de750e03e2758637bff0  data/movingai-mapf/warehouse-10-20-10-2-1/warehouse-10-20-10-2-1.map
+56946a2411a64631f4ab7ca8dd17439e619ad066fc1d2bf2fd19516fc24f28dc  data/movingai-mapf/room-64-64-8/room-64-64-8.map
+0702bcc7df0529a819845c5d70050464c0946ae234881f27b9f4202b81f40c83  data/movingai-mapf/random-64-64-20/random-64-64-20.map
+06575cc259ea90e6dad003a72f891ab9f82cc9f5e5de4a5f46b90125a46e5f90  data/movingai-mapf/den520d/den520d.map
+
+[grids]
+Grid A (practical): 4 maps x N{10,20,30,45,60} x W{20,30,40,50,60}
+  x seeds 20000-20009 = 1000 instances -> scaling_practical.csv
+Grid B (KMAX boundary stress): 4 maps x N{1,2,3,4,8}
+  x W{16,20,21,40,41,60,61,64} x seeds 20010-20014 = 800 instances
+  -> scaling_kmax.csv  (boundary pairs: N=1 W=20/21, N=2 W=40/41,
+  N=3 W=60/61; N>=4 same-W non-forcing control)
+Grid B-long (long-budget boundary sensitivity, NOT a pure structural
+  grid): deadline 30000 ms, SAME instances/seeds as Grid B on the
+  boundary slice (N,W) in {(1,20),(1,21),(2,40),(2,41),(3,60),(3,61),
+  (4,60),(4,61)} = 4 maps x 8 cells x 5 seeds = 160 instances
+  -> scaling_kmax_long.csv; paired 1s->30s outcome transitions in
+  scaling_kmax_long_report.md; still-timeout at 30 s is final (no
+  further extension)
+cell order (frozen): map -> N asc -> W asc -> seed asc
+seeds 20000-20014 and sentinel 9980-9981 verified unused as demand
+  seeds in all locked CSVs (the single grep hit '20001' in
+  e_censor.csv is a solve_ms duration value, not a seed)
+
+[rng keying]
+master_s(map)=pg_key(0x40D0072026,'S',map_id,0)  (scaling stream,
+  disjoint from holdout 'H'); cell key b=N*100+W;
+  'P' shuffle / 'Q' pool / 'C','T' seed candidates / 'V' validator
+  = pg_key(master_s,tag,seed,b)  (cells fully independent)
+
+[implementation]
+68fcf76e3fb9bbf883f6856cc5c50010fcda5338fbb6c4e7265da9d22b7e11e0  src/coverage_lacam2.cpp
+b9c9ff38e1ec77b39c177de49324f9a86ea823f7450d7fead595cb13df0a3bcd  bin/coverage_lacam2
+dd8b2cede34ab2968d2182f3c056ab8fa6bab9c74fa9775ccec0ccd36c215cc6  scripts/scaling_report.py
+a088e92d8ad75ee9cf691337f9ad0507816550e339c8fde6f27051e0faadc9a8  scripts/scaling_paired_report.py
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+flags: -O2 -std=c++17 -Wall
+
+[runner (lightweight, frozen)]
+coverage_lacam2 scaling_exec <manifest> <out> <cpu> [deadline_ms]: seed pass +
+  validator + cached-D extraction (P1.D lookups) + T=U-1 route_judge
+  only; NO async/FIFO/improve layers; single CPU pinned (cpu0),
+  sched_getcpu verified, mismatch aborts; fingerprint + U/L recompute
+  vs manifest (mismatch aborts); seed failures recorded, never
+  resampled; writes to the candidate path WITHOUT promotion
+
+[caps (v3.24/v3.26, frozen)]
+judge deadline: 1000 ms (Grid A/B primary) / 30000 ms (B-long only);
+HK-internal 4096-mask checks; KMAX_HK=20 unchanged in BOTH arms
+  (k>20 -> HK_UNKNOWN -> undecided_hk_limit); same branch/tie policy;
+iter 10000 / nodes 5000000; undecided_* is never certification
+strict effective cap (v3.26): the frozen budget is the deadline
+  ITSELF -- judge_ms > deadline discards the verdict to
+  effective_outcome=undecided_timeout_postcheck (raw_outcome kept for
+  audit; run NOT aborted); judge_ms > deadline+50 ms additionally
+  sets cap_enforcement_violation=1 (diagnostic only, reported)
+near_deadline column: judge_ms >= 0.9*deadline (900 ms / 27000 ms);
+  reporter shows near-deadline conclusive/timeout counts separately
+
+[correctness aborts]
+invalid seed plan (validator reject) / admissibility violation (L>U) /
+invalid feasible witness (dup, leg-sum, >T, coverage) /
+UNKNOWN->feasible/infeasible conversion (blocked structurally +
+analyzer treats undecided as failure) / cached-D vs cold-rebuild
+matrix mismatch (checked on EVERY instance); NOTE v3.26: post-deadline
+decisions are DISCARDED via effective_outcome (not an abort); the
+reporter aborts only if a decided effective_outcome exceeds deadline
+
+[analysis]
+scripts/scaling_report.py <raw> <manifest> <out> <cpu> <label>:
+  integrity gates (key order match, duplicates, cpu, post-deadline
+  re-check) then per-(N,W), per-family, rho=ceil(W/N) strata, max_k
+  distribution (max_k is the explanatory variable, not W/N alone),
+  U-L, est_hk_peak_bytes; joint raw+report promotion by make wrapper
+csv schema (v3.26): map,N,W,seed,fingerprint,seed_ok,U,hb,hpack,hamst,
+  L,gapUL,gap_rel,raw_outcome,effective_outcome,deadline_ms,judge_ms,
+  near_deadline,cap_enforcement_violation,judge_iters,judge_cuts,
+  judge_nodes,hk_calls,max_k,hk_unknown,witness_max_load,extract_ms,
+  cold_dbuild_ms,est_hk_peak_bytes,disp_mean_dtt,disp_norm,cpu
+normalization: gap_rel=(U-L)/U; disp_norm=disp_mean_dtt/diameter with
+  frozen v3.2 exact diameters warehouse 218 / room 158 / random 126 /
+  den520d 452 (raw gap/dispersion are map-size dependent -- never
+  compare families on raw values alone)
+aggregation basis: effective_outcome everywhere; paired reporter:
+  scripts/scaling_paired_report.py (B raw + B-long raw + manifest;
+  paired-instance fingerprint/U/L equality enforced)
+determinism scope (v3.26 frozen): instance/fingerprint/U/L/branch
+  order deterministic; conclusive outcomes+witnesses deterministic;
+  timeout-row progress counters non-deterministic diagnostics;
+  near-cap timeout<->conclusive is hardware/runtime dependent;
+  sentinel agreement is reproduction evidence, not a guarantee
+promotion: ALL THREE raw/report pairs must succeed, then promoted
+  together
+
+[implementation limit (recorded for the paper)]
+W<=64 is a global uint64 target-mask implementation limit, not
+algorithm theory; follow-up: dynamic global mask (96/128) with local
+Held-Karp KMAX=20 unchanged
+
+[manifests]
+5166d9989c9a540ea8c942c01d9f9dc3a24bf5b22ecce83df0ee3dcbf1ce4138  results/scaling/scaling_manifest_practical.txt
+1cc6d2fc09f73cda932c5d7c104d8e713f0bb0a2c58fedea081a9c7211989387  results/scaling/scaling_manifest_kmax.txt
+f6355cd193c953ff1ace3adb44fa1cc4cfa78916d2026409031717f6ffdde175  results/scaling/scaling_manifest_kmax_long.txt

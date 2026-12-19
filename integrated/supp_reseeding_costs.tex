@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\caption{Retrospective estimates for the 337 windows with a separate reseeding budget. All times are totals in seconds. Negative savings indicate added time.}
+\label{tab:offline-cost}
+\begingroup
+\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Solver & Limit & Certified & Check & Avoided & Total & Net saved \\
+ & (ms) & (/337) & (s) & (s) & (s) & (s) \\
+\midrule
+CARE & 50 & 246 & 0.64 & 19.13 & 6.38 & $+18.49$ \\
+ & 100 & 247 & 0.83 & 19.28 & 6.42 & $+18.45$ \\
+ & 250 & 249 & 1.13 & 19.46 & 6.53 & $+18.33$ \\
+ & 500 & 249 & 1.40 & 19.46 & 6.80 & $+18.07$ \\
+ & 1000 & 249 & 1.96 & 19.46 & 7.36 & $+17.51$ \\
+\midrule
+CP-SAT (1 worker) & 50 & 169 & 11.52 & 13.92 & 22.46 & $+2.40$ \\
+ & 100 & 216 & 16.55 & 16.80 & 24.62 & $+0.25$ \\
+ & 250 & 236 & 22.35 & 18.12 & 29.10 & $-4.34$ \\
+ & 500 & 242 & 26.67 & 18.71 & 32.83 & $-8.04$ \\
+ & 1000 & 246 & 31.70 & 19.00 & 37.57 & $-12.71$ \\
+\midrule
+CP-SAT (8 workers) & 1000 & 249 & 20.47 & 19.46 & 25.87 & $-1.01$ \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+The check cost sums all 337 solver calls. The avoided cost sums the recorded reseeding times for windows certified by that solver. Their difference (avoided minus check) gives the net saving. Adding the check cost to the reseeding times for uncertified windows gives the policy total. As in main Table~8, these estimates exclude distance preparation and retain the full reseeding allowance per call.
+
+Each column gives the median over three reseeding trials paired with one solver run at 1\,s or three at shorter limits. The combinations reuse observations. For CARE at 1\,s, the estimates exceeded the paired measurements by 0.023--0.034\,s. The calculation excludes shared budgets.
+
+CP-SAT times include model construction. At 1\,s, one worker spent 29.93\,s solving alone and avoided 19.00\,s of reseeding. At 100\,ms, net savings ranged from $-0.32$ to $+0.44$\,s. With eight workers, the full check cost 20.47\,s and avoided 19.46\,s. Counting solver time alone (18.70\,s) would turn that estimated loss into a saving.

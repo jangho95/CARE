@@ -1,0 +1,141 @@
+name,stratum,N,W,T,raw_outcome,effective_outcome,status_name,build_ms,lp_ms,solve_ms,verify_ms,total_ms,lp_infeasible,mip_nodes,rss_mb
+warehouse_N10_W50_s20005,practical_high_rho,10,50,34,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.351,0.626,0.626,0.000,2.989,1,0,37.25
+warehouse_N10_W50_s20006,practical_high_rho,10,50,42,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,3.722,0.931,0.931,0.000,4.668,1,0,38.50
+warehouse_N10_W60_s20000,practical_high_rho,10,60,79,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,9.115,50.920,30690.499,0.000,30700.415,0,1213,387.16
+warehouse_N10_W60_s20009,practical_high_rho,10,60,51,relaxation_feasible,relaxation_feasible,Optimal,7.570,39.889,4833.671,0.377,4842.259,0,1,218.52
+warehouse_N20_W50_s20007,practical_high_rho,20,50,24,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,3.146,19.196,6129.359,0.000,6132.830,0,256,176.09
+warehouse_N20_W50_s20009,practical_high_rho,20,50,41,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,8.059,2.134,2.134,0.000,10.208,1,0,42.25
+warehouse_N20_W60_s20006,practical_high_rho,20,60,31,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,4.352,21.544,23951.850,0.000,23956.639,0,4113,230.31
+warehouse_N20_W60_s20007,practical_high_rho,20,60,29,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,7.509,38.652,407.002,0.000,415.151,0,1,98.36
+room_N10_W50_s20000,practical_high_rho,10,50,41,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,4.675,24.524,24.524,0.000,29.224,1,0,43.47
+room_N10_W50_s20009,practical_high_rho,10,50,38,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,3.082,14.168,354.225,0.000,357.619,0,1,78.30
+room_N10_W60_s20008,practical_high_rho,10,60,40,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,4.185,20.004,5117.582,0.000,5122.180,0,14,237.10
+room_N10_W60_s20009,practical_high_rho,10,60,51,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,12.604,134.498,30705.350,0.000,30718.925,0,241,378.77
+room_N20_W50_s20001,practical_high_rho,20,50,34,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,4.875,16.825,16.825,0.000,21.732,1,0,43.30
+room_N20_W50_s20003,practical_high_rho,20,50,40,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,7.102,38.105,10789.971,0.000,10797.695,0,545,220.33
+room_N20_W60_s20001,practical_high_rho,20,60,29,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,5033.234,0.000,0.000,0.000,5033.234,0,0,4096.00
+room_N20_W60_s20007,practical_high_rho,20,60,29,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,6.863,45.876,30023.764,0.000,30031.245,0,2146,329.72
+random_N10_W50_s20001,practical_high_rho,10,50,43,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,9.815,2.801,2.801,0.000,12.635,1,0,44.00
+random_N10_W50_s20004,practical_high_rho,10,50,35,relaxation_feasible,relaxation_feasible,Optimal,6.284,39.630,28231.136,0.351,28238.408,0,2265,249.29
+random_N10_W60_s20005,practical_high_rho,10,60,34,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,8.164,38.661,290.774,0.000,299.868,0,1,86.48
+random_N10_W60_s20008,practical_high_rho,10,60,49,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,14.816,133.317,30700.492,0.000,30716.325,0,343,328.93
+random_N20_W50_s20002,practical_high_rho,20,50,30,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,8.173,2.300,2.300,0.000,10.491,1,0,42.00
+random_N20_W50_s20009,practical_high_rho,20,50,48,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,23.915,7.188,7.188,0.000,31.139,1,0,55.09
+random_N20_W60_s20007,practical_high_rho,20,60,22,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,6.488,30.923,30705.752,0.000,30712.833,0,1033,350.97
+random_N20_W60_s20008,practical_high_rho,20,60,30,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,11159.242,0.000,0.000,0.000,11159.242,0,0,4096.00
+den520d_N10_W50_s20004,practical_high_rho,10,50,142,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,5.754,25.201,30691.750,0.000,30698.044,0,1189,276.58
+den520d_N10_W50_s20008,practical_high_rho,10,50,118,relaxation_feasible,relaxation_feasible,Optimal,3.040,11.212,1189.462,0.209,1193.047,0,1,112.77
+den520d_N10_W60_s20007,practical_high_rho,10,60,83,relaxation_feasible,relaxation_feasible,Optimal,3.533,10.870,3651.192,0.223,3655.334,0,0,137.51
+den520d_N10_W60_s20009,practical_high_rho,10,60,95,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,7.303,29.199,7074.274,0.000,7082.246,0,630,176.43
+den520d_N20_W50_s20002,practical_high_rho,20,50,33,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.589,0.602,0.602,0.000,3.211,1,0,36.50
+den520d_N20_W50_s20003,practical_high_rho,20,50,51,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,3.777,17.458,6000.152,0.000,6004.406,0,112,245.46
+den520d_N20_W60_s20004,practical_high_rho,20,60,75,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,8.422,43.247,9079.457,0.000,9088.615,0,240,256.86
+den520d_N20_W60_s20007,practical_high_rho,20,60,130,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,14.236,89.475,30718.735,0.000,30733.952,0,403,410.41
+warehouse_N30_W80_s30005,extension_wide_W,30,80,31,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,15.166,76.223,30716.590,0.000,30732.867,0,1119,383.83
+warehouse_N30_W80_s30006,extension_wide_W,30,80,23,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,7236.635,0.000,0.000,0.000,7236.635,0,0,4096.00
+warehouse_N30_W96_s30000,extension_wide_W,30,96,36,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,20.569,137.933,30026.715,0.000,30048.741,0,314,490.77
+warehouse_N30_W96_s30006,extension_wide_W,30,96,28,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,22.532,6.267,6.267,0.000,28.824,1,0,54.67
+warehouse_N30_W128_s30001,extension_wide_W,30,128,31,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,43.618,381.859,30712.194,0.000,30758.741,0,0,810.88
+warehouse_N30_W128_s30005,extension_wide_W,30,128,11114,undecided_solve_timeout,undecided_solve_timeout,LP_TIMEOUT,1429.922,29325.206,29325.206,0.000,30755.218,0,0,1603.05
+warehouse_N60_W80_s30000,extension_wide_W,60,80,22,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,15.846,4.044,4.044,0.000,19.908,1,0,49.20
+warehouse_N60_W80_s30001,extension_wide_W,60,80,16,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,7.648,38.021,8385.728,0.000,8394.064,0,29,373.39
+warehouse_N60_W96_s30000,extension_wide_W,60,96,22,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,31419.412,0.000,0.000,0.000,31419.412,0,0,4096.00
+warehouse_N60_W96_s30007,extension_wide_W,60,96,23,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,31526.991,0.000,0.000,0.000,31526.991,0,0,4096.00
+warehouse_N60_W128_s30000,extension_wide_W,60,128,20,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,33.334,231.824,30834.146,0.000,30869.753,0,121,661.43
+warehouse_N60_W128_s30001,extension_wide_W,60,128,24,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,48.841,418.474,30009.443,0.000,30061.518,0,0,562.17
+room_N30_W80_s30000,extension_wide_W,30,80,22,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,13.188,88.636,30769.943,0.000,30784.160,0,348,428.80
+room_N30_W80_s30003,extension_wide_W,30,80,28,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,16.573,141.639,30729.540,0.000,30747.300,0,113,441.76
+room_N30_W96_s30003,extension_wide_W,30,96,35,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,27.019,202.145,30739.483,0.000,30768.213,0,158,519.82
+room_N30_W96_s30004,extension_wide_W,30,96,28,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,25.454,315.773,30722.730,0.000,30749.948,0,0,609.27
+room_N30_W128_s30003,extension_wide_W,30,128,43,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,94.618,807.752,30830.178,0.000,30930.209,0,0,862.60
+room_N30_W128_s30007,extension_wide_W,30,128,34,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,39.794,308.155,30730.554,0.000,30772.840,0,0,755.57
+room_N60_W80_s30000,extension_wide_W,60,80,15,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,6.490,1.690,1.690,0.000,8.198,1,0,40.75
+room_N60_W80_s30005,extension_wide_W,60,80,16,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,7.061,35.848,340.400,0.000,348.156,0,1,100.71
+room_N60_W96_s30004,extension_wide_W,60,96,18,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,17.975,118.739,785.360,0.000,804.735,0,1,147.65
+room_N60_W96_s30006,extension_wide_W,60,96,22,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,25.655,251.295,30788.838,0.000,30816.262,0,116,506.23
+room_N60_W128_s30006,extension_wide_W,60,128,19,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,30.602,302.850,33970.807,0.000,34003.521,0,0,686.64
+room_N60_W128_s30008,extension_wide_W,60,128,22,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,30.564,202.320,34270.563,0.000,34303.182,0,0,584.23
+random_N30_W80_s30002,extension_wide_W,30,80,19,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,9.355,63.260,30770.378,0.000,30780.532,0,839,391.91
+random_N30_W80_s30007,extension_wide_W,30,80,26,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,19.119,5.335,5.335,0.000,24.472,1,0,52.07
+random_N30_W96_s30000,extension_wide_W,30,96,22,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,12219.312,0.000,0.000,0.000,12219.312,0,0,4096.00
+random_N30_W96_s30003,extension_wide_W,30,96,21,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,18.314,138.760,30713.958,0.000,30733.522,0,236,397.79
+random_N30_W128_s30002,extension_wide_W,30,128,20,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,35.240,488.245,30086.262,0.000,30123.995,0,0,694.73
+random_N30_W128_s30003,extension_wide_W,30,128,29,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,79.803,1911.572,30420.051,0.000,30504.287,0,0,742.19
+random_N60_W80_s30002,extension_wide_W,60,80,14,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,8.275,40.424,30734.933,0.000,30743.901,0,911,435.89
+random_N60_W80_s30007,extension_wide_W,60,80,13,relaxation_feasible,relaxation_feasible,Optimal,11.971,82.035,13630.278,0.636,13643.789,0,103,313.99
+random_N60_W96_s30001,extension_wide_W,60,96,15,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,14.662,124.320,30766.593,0.000,30782.349,0,116,368.07
+random_N60_W96_s30002,extension_wide_W,60,96,13,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,16.011,108.826,30769.942,0.000,30787.181,0,606,492.50
+random_N60_W128_s30007,extension_wide_W,60,128,21,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,41.232,464.452,30757.124,0.000,30801.021,0,0,658.91
+random_N60_W128_s30008,extension_wide_W,60,128,25,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,96.189,1111.578,30844.085,0.000,30945.346,0,0,785.28
+den520d_N30_W80_s30001,extension_wide_W,30,80,68,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,10.796,69.694,30748.342,0.000,30759.992,0,1381,360.25
+den520d_N30_W80_s30007,extension_wide_W,30,80,44,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,8.089,46.311,30738.626,0.000,30747.449,0,2633,336.00
+den520d_N30_W96_s30001,extension_wide_W,30,96,77,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,13.184,77.079,11839.427,0.000,11853.637,0,118,414.28
+den520d_N30_W96_s30005,extension_wide_W,30,96,91,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,21.757,191.771,30763.051,0.000,30786.376,0,336,536.19
+den520d_N30_W128_s30000,extension_wide_W,30,128,63,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,21.057,186.215,30753.477,0.000,30775.998,0,211,508.02
+den520d_N30_W128_s30007,extension_wide_W,30,128,60,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,28.032,320.338,30729.748,0.000,30760.044,0,0,625.55
+den520d_N60_W80_s30000,extension_wide_W,60,80,45,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,17.790,126.796,1864.061,0.000,1883.187,0,1,216.51
+den520d_N60_W80_s30008,extension_wide_W,60,80,44,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,9.937,57.415,30748.463,0.000,30759.234,0,624,548.74
+den520d_N60_W96_s30001,extension_wide_W,60,96,46,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,17.415,130.411,30743.790,0.000,30762.526,0,800,490.63
+den520d_N60_W96_s30003,extension_wide_W,60,96,28,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,9.320,50.446,30743.642,0.000,30753.703,0,1590,408.79
+den520d_N60_W128_s30005,extension_wide_W,60,128,43,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,22.111,150.667,30778.997,0.000,30802.749,0,351,574.43
+den520d_N60_W128_s30008,extension_wide_W,60,128,34,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-11,33007.251,0.000,0.000,0.000,33007.251,0,0,4096.00
+warehouse_N64_W40_s41009,large_fleet,64,40,19,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,5.083,21.606,353.374,0.000,358.903,0,1,88.70
+warehouse_N64_W80_s41006,large_fleet,64,80,25,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,12.067,84.134,30746.769,0.000,30759.734,0,432,377.49
+warehouse_N64_W128_s41001,large_fleet,64,128,23,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,32462.224,0.000,0.000,0.000,32462.224,0,0,4096.00
+warehouse_N128_W40_s41001,large_fleet,128,40,13,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,3.003,0.779,0.779,0.000,3.795,1,0,37.75
+warehouse_N128_W80_s41002,large_fleet,128,80,14,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,30656.515,0.000,0.000,0.000,30656.515,0,0,4096.00
+warehouse_N128_W128_s41002,large_fleet,128,128,16,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,28.338,470.949,32009.902,0.000,32040.225,0,0,539.06
+warehouse_N256_W40_s41002,large_fleet,256,40,14,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,4.800,1.334,1.334,0.000,6.147,1,0,39.50
+warehouse_N256_W80_s41001,large_fleet,256,80,11,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,11.895,65.805,30530.811,0.000,30543.618,0,1259,379.69
+warehouse_N256_W128_s41001,large_fleet,256,128,16,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,9279.933,0.000,0.000,0.000,9279.933,0,0,4096.00
+warehouse_N500_W40_s41004,large_fleet,500,40,10,relaxation_feasible,relaxation_feasible,Optimal,7.360,31.077,462.858,0.732,471.612,0,1,98.94
+warehouse_N500_W80_s41005,large_fleet,500,80,7,relaxation_feasible,relaxation_feasible,Optimal,11.415,61.055,5075.590,0.628,5088.448,0,1,310.97
+warehouse_N500_W128_s41001,large_fleet,500,128,6,relaxation_feasible,relaxation_feasible,Optimal,19.367,150.281,14452.358,1.545,14474.498,0,1,438.55
+warehouse_N64_W64_s41008,large_fleet,64,64,19,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,4256.580,0.000,0.000,0.000,4256.580,0,0,4096.00
+warehouse_N256_W256_s41009,large_fleet,256,256,19,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,436.653,15839.485,29963.619,0.000,30430.340,0,0,1537.55
+warehouse_N500_W500_s41005,large_fleet,500,500,12,undecided_solve_timeout,undecided_solve_timeout,LP_TIMEOUT,1509.040,28541.513,28541.513,0.000,30050.613,0,0,1832.05
+room_N64_W40_s41009,large_fleet,64,40,13,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.530,0.668,0.668,0.000,3.207,1,0,37.50
+room_N64_W80_s41001,large_fleet,64,80,21,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,14.402,86.376,30722.397,0.000,30737.929,0,607,507.98
+room_N64_W128_s41001,large_fleet,64,128,20,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,23.079,139.194,30857.234,0.000,30881.972,0,360,599.17
+room_N128_W40_s41007,large_fleet,128,40,18,relaxation_feasible,relaxation_feasible,Optimal,5.914,26.548,2900.284,0.367,2907.050,0,1,199.24
+room_N128_W80_s41002,large_fleet,128,80,14,relaxation_feasible,relaxation_feasible,Optimal,12.329,71.224,26949.134,0.634,26963.055,0,804,502.76
+room_N128_W128_s41002,large_fleet,128,128,11,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,16249.970,0.000,0.000,0.000,16249.970,0,0,4096.00
+room_N256_W40_s41007,large_fleet,256,40,6,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.711,0.683,0.683,0.000,3.410,1,0,37.50
+room_N256_W80_s41007,large_fleet,256,80,9,relaxation_feasible,relaxation_feasible,Optimal,11.089,63.485,11012.743,0.627,11025.334,0,192,359.46
+room_N256_W128_s41009,large_fleet,256,128,9,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,22402.723,0.000,0.000,0.000,22402.723,0,0,4096.00
+room_N500_W40_s41002,large_fleet,500,40,5,relaxation_feasible,relaxation_feasible,Optimal,2.695,9.888,63.390,0.217,66.538,0,1,48.50
+room_N500_W80_s41000,large_fleet,500,80,5,relaxation_feasible,relaxation_feasible,Optimal,7.945,41.948,3592.251,0.631,3601.362,0,1,265.17
+room_N500_W128_s41000,large_fleet,500,128,6,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,19.780,152.571,30746.964,0.000,30768.039,0,0,581.76
+room_N64_W64_s41004,large_fleet,64,64,12,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,3.051,16.142,16.142,0.000,19.206,1,0,40.64
+room_N256_W256_s41007,large_fleet,256,256,15,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,179.227,2260.420,37988.192,0.000,38177.564,0,0,1254.62
+room_N500_W500_s41004,large_fleet,500,500,13,undecided_solve_timeout,undecided_solve_timeout,LP_TIMEOUT,1130.853,29629.318,29629.318,0.000,30760.226,0,0,1452.23
+random_N64_W40_s41001,large_fleet,64,40,12,relaxation_feasible,relaxation_feasible,Optimal,2.918,13.917,893.673,0.204,897.083,0,1,115.30
+random_N64_W80_s41006,large_fleet,64,80,17,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,22.989,207.091,31401.901,0.000,31426.567,0,0,599.25
+random_N64_W128_s41006,large_fleet,64,128,16,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,30.020,236.931,33294.082,0.000,33326.196,0,0,704.29
+random_N128_W40_s41002,large_fleet,128,40,8,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.764,0.746,0.746,0.000,3.521,1,0,37.50
+random_N128_W80_s41004,large_fleet,128,80,10,relaxation_feasible,relaxation_feasible,Optimal,7.533,42.185,18159.197,0.453,18167.777,0,452,330.68
+random_N128_W128_s41007,large_fleet,128,128,12,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,27.303,209.014,30756.553,0.000,30785.681,0,28,478.54
+random_N256_W40_s41000,large_fleet,256,40,7,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.994,0.743,0.743,0.000,3.749,1,0,38.00
+random_N256_W80_s41008,large_fleet,256,80,9,relaxation_feasible,relaxation_feasible,Optimal,11.449,57.569,17745.840,0.619,17758.788,0,572,405.81
+random_N256_W128_s41009,large_fleet,256,128,7,relaxation_feasible,relaxation_feasible,Optimal,13.238,89.886,27292.364,1.157,27307.653,0,360,393.24
+random_N500_W40_s41009,large_fleet,500,40,4,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,1.620,0.378,0.378,0.000,2.007,1,0,37.25
+random_N500_W80_s41002,large_fleet,500,80,4,relaxation_feasible,relaxation_feasible,Optimal,4.936,20.600,1499.805,0.976,1506.070,0,1,128.84
+random_N500_W128_s41008,large_fleet,500,128,6,relaxation_feasible,relaxation_feasible,Optimal,21.766,119.648,8744.832,1.298,8769.323,0,1,422.78
+random_N64_W64_s41009,large_fleet,64,64,12,relaxation_feasible,relaxation_feasible,Optimal,6.120,31.734,6908.997,0.380,6916.047,0,113,200.00
+random_N256_W256_s41006,large_fleet,256,256,15,undecided_solve_timeout,undecided_solve_timeout,HARD_WALL_TIMEOUT,40094.034,0.000,0.000,0.000,40094.034,0,0,0.00
+random_N500_W500_s41002,large_fleet,500,500,10,undecided_solve_timeout,undecided_solve_timeout,LP_TIMEOUT,580.903,30142.386,30142.386,0.000,30723.367,0,0,776.14
+den520d_N64_W40_s41006,large_fleet,64,40,24,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,1.869,7.205,144.362,0.000,146.471,0,1,57.30
+den520d_N64_W80_s41001,large_fleet,64,80,27,certified_by_route_relaxation,certified_by_route_relaxation,Infeasible,10.072,61.383,583.724,0.000,594.584,0,1,114.72
+den520d_N64_W128_s41005,large_fleet,64,128,51,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,35566.385,0.000,0.000,0.000,35566.385,0,0,4096.00
+den520d_N128_W40_s41008,large_fleet,128,40,24,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.390,0.593,0.593,0.000,2.994,1,0,37.25
+den520d_N128_W80_s41009,large_fleet,128,80,19,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,9.355,60.827,30761.574,0.000,30771.748,0,1122,437.81
+den520d_N128_W128_s41008,large_fleet,128,128,27,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,24.256,164.728,30778.460,0.000,30804.418,0,280,532.85
+den520d_N256_W40_s41005,large_fleet,256,40,13,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,1.674,4.979,4.979,0.000,6.666,1,0,38.25
+den520d_N256_W80_s41006,large_fleet,256,80,23,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,14.441,59.959,59.959,0.000,74.430,1,0,58.12
+den520d_N256_W128_s41004,large_fleet,256,128,16,undecided_mem_limit,undecided_mem_limit,SUBPROC_MEM_RC-6,28876.969,0.000,0.000,0.000,28876.969,0,0,4096.00
+den520d_N500_W40_s41005,large_fleet,500,40,11,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.652,0.613,0.613,0.000,3.275,1,0,38.00
+den520d_N500_W80_s41001,large_fleet,500,80,11,relaxation_feasible,relaxation_feasible,Optimal,9.655,45.666,16738.819,0.466,16749.611,0,409,350.61
+den520d_N500_W128_s41003,large_fleet,500,128,13,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,27.067,186.002,31092.653,0.000,31121.632,0,0,821.20
+den520d_N64_W64_s41006,large_fleet,64,64,19,certified_by_route_relaxation,certified_by_route_relaxation,LP_INFEASIBLE,2.377,9.220,9.220,0.000,11.609,1,0,39.62
+den520d_N256_W256_s41005,large_fleet,256,256,21,undecided_solve_timeout,undecided_solve_timeout,Time limit reached,135.286,1762.420,30891.423,0.000,31034.810,0,0,1002.68
+den520d_N500_W500_s41001,large_fleet,500,500,30,undecided_solve_timeout,undecided_solve_timeout,LP_TIMEOUT,1679.479,29089.735,29089.735,0.000,30769.274,0,0,1827.73

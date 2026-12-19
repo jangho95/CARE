@@ -1,0 +1,1 @@
+{"T":4,"raw":"sat","decision":"sat","cost":4,"lo":0,"hi":4,"vars":588,"clauses":2334,"build_ms":0.262999,"solve_ms":0.114554,"extract_ms":0.00557,"validate_ms":0.000603,"accept_ms":0.422821,"total_ms":0.441177,"rss_mib":12.671875,"path":[[0,35,5,30],[6,34,4,30],[12,33,3,30],[18,32,2,30],[18,31,1,24]]}

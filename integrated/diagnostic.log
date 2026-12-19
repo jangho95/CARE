@@ -1,0 +1,29 @@
+WIN room 10006 1 40 40 318 8 ca36af28e0754653
+Both traces reproduce the same planning decisions. The C++ validator accepted both plans.
+T=317 singles and pairs checked per assignment; number and maximum cost 1200 111 23400 174
+Seed A plan length 491 longest assigned route before execution 16 independent checks PASS
+Last four target -> (step, robot), zero-based IDs [(30, (16, 20)), (22, (120, 15)), (15, (123, 15)), (21, (491, 24))]
+Seed B plan length 318 longest assigned route before execution 16 independent checks PASS
+Last four target -> (step, robot), zero-based IDs [(30, (16, 20)), (15, (294, 24)), (22, (300, 24)), (21, (318, 24))]
+Robots 2 and 6, positions at t=6 to 318 alternate ((24,21),(23,21)) and ((25,21),(24,21)). Both first choices exchange positions at each of 312 transitions. No swap executed.
+Targets covered through t=16: 37 out of 40. Robot 24 has no assigned waypoints.
+Identical routes for Seed A and Seed B: True
+T=317: all 20 accepted branches were for robot 0. First over-limit request (robot, target, requested size): hk_limit 0 20 21 . Result: query undecided_hk_limit 21
+primary outlier row (1-based) 110 cached ms 18465.9 cold recheck ms 17936.8 outlier late? 0
+Late rows 94 before or at outlier 0 already late in queue 94 late in retrospective replay 0
+Late classifications {'certified_by_route_relaxation': 66, 'relaxation_feasible': 28}
+Largest service time on a late row, ms 2.07314
+shared outlier row (1-based) 110 cached ms 18618.6 cold recheck ms 17980.8 outlier late? 0
+Late rows 103 before or at outlier 0 already late in queue 103 late in retrospective replay 0
+Late classifications {'certified_by_route_relaxation': 69, 'relaxation_feasible': 34}
+Largest service time on a late row, ms 2.05489
+n 337 CARE faster 336 median total ms 0.12705 44.514 matching outcomes 330
+n 330 CARE faster 330 median total ms 0.1216335 43.4705 matching outcomes 330
+Remaining cases where CARE did not return first [('room_s10006_w1', 'undecided_timeout_postcheck', 'undecided_timeout')]
+50 ms CARE, CP-SAT certificate counts over 3 trials [[246, 246, 246], [169, 169, 169]]
+100 ms CARE, CP-SAT certificate counts over 3 trials [[247, 247, 247], [216, 216, 216]]
+250 ms CARE, CP-SAT certificate counts over 3 trials [[249, 249, 249], [236, 236, 236]]
+500 ms CARE, CP-SAT certificate counts over 3 trials [[249, 249, 249], [242, 242, 242]]
+1 s reference CARE, CP-SAT certificate counts [249, 246]
+Hard care 172 {'certified_by_route_relaxation': 57, 'undecided_timeout_postcheck': 50, 'relaxation_feasible': 65}
+Hard cpsat_pruned 172 {'certified_by_route_relaxation': 42, 'undecided_timeout_postcheck': 69, 'relaxation_feasible': 26, 'undecided_timeout': 31, 'undecided_timeout_build': 4}

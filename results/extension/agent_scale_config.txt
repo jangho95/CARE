@@ -1,0 +1,38 @@
+# Agent-scaling confirmatory run config (section 8.14) -- NOT a gate
+
+[maps sha256]
+c8d1b2f24788ed6bd1ccf45065b96b4ce82d65f88c72de750e03e2758637bff0  data/movingai-mapf/warehouse-10-20-10-2-1/warehouse-10-20-10-2-1.map
+56946a2411a64631f4ab7ca8dd17439e619ad066fc1d2bf2fd19516fc24f28dc  data/movingai-mapf/room-64-64-8/room-64-64-8.map
+0702bcc7df0529a819845c5d70050464c0946ae234881f27b9f4202b81f40c83  data/movingai-mapf/random-64-64-20/random-64-64-20.map
+06575cc259ea90e6dad003a72f891ab9f82cc9f5e5de4a5f46b90125a46e5f90  data/movingai-mapf/den520d/den520d.map
+
+[grid]
+same 16 (N,W) cells as the section-8.13 pilot, unchanged:
+  fleet axis N{64,128,256,500} x W{40,80,128};
+  load-preserving axis (64,64),(128,128),(256,256),(500,500)
+4 maps x 16 cells x seeds 41000-41009 = 640 instances
+pilot seeds 40000-40002 are development data only, EXCLUDED from all
+  final denominators; seed band 41000-41009 verified unused as demand
+  seeds (the single '41005' grep hit is a numeric field value in
+  extension_raw.csv row seed=30008, not a seed)
+route-certificate-only path; judge cap 1000 ms; KMAX=20; deterministic
+  tie-breaks; seed/component failures disclosed, never resampled
+correctness aborts: fingerprint / cached-vs-cold distances / witness
+  partition+leg-sum+threshold / agent-mask self-test battery
+
+[claim rules (frozen)]
+allowed: 'The route-certificate path was evaluated up to 500 agents
+  across four map families, with no agent-mask or correctness failure.'
+forbidden: 'efficiently certifiable' / 'agent count is never a
+  bottleneck' / 'scales linearly to 500 agents'
+interpretation (if reproduced): frontier associated more strongly with
+  target count and pruned agent-domain size than with fleet size
+(500,500) 0% certification is a boundary result, not a hidden weakness
+
+[implementation]
+407475e3653d0ca0dc6cd059bda4b21da91b37134583d57f9dc2aabc9129f96d  src/coverage_lacam2.cpp
+c4d17d5be026292ef145973af3cac2473d99b7e58c58dde644b870eacc1f20bf  bin/coverage_lacam2
+01dc917d2b3b943ea8b753012c8e19b4787bfe9fb2a55c1e5198d114c1da735e  scripts/agent_scale_report.py
+
+[manifest]
+7b472de900db573fd151cfecbab4a8363b3261986aa994366500c619c0cbe6e5  results/extension/agent_scale_manifest.txt

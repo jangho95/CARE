@@ -1,0 +1,13 @@
+length,pattern,N,W,L_route,OPT,gap,bfs_states
+5,bottom-to-top-3,2,3,6,7,1,150
+5,cross-4,2,4,6,7,1,152
+5,opposite-4,2,4,4,4,0,68
+5,all-bottom-5,2,5,6,7,1,199
+7,bottom-to-top-3,2,3,8,9,1,265
+7,cross-4,2,4,8,9,1,291
+7,opposite-4,2,4,6,6,0,153
+7,all-bottom-5,2,5,8,9,1,433
+9,bottom-to-top-3,2,3,10,11,1,417
+9,cross-4,2,4,10,11,1,472
+9,opposite-4,2,4,8,8,0,282
+9,all-bottom-5,2,5,10,11,1,770

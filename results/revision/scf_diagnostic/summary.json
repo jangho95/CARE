@@ -1,0 +1,59 @@
+{
+  "groups": {
+    "retry13_4096": {
+      "attempts": 130,
+      "signals": 0,
+      "watchdog": 0,
+      "errors": 0,
+      "cert": 10,
+      "feasible": 30,
+      "timeouts": 90,
+      "explicit_memory": 0,
+      "peak_sampled_vm_mib": 1969.33,
+      "peak_worker_rss_mib": 587.6
+    },
+    "retry13_0": {
+      "attempts": 130,
+      "signals": 0,
+      "watchdog": 0,
+      "errors": 0,
+      "cert": 10,
+      "feasible": 31,
+      "timeouts": 89,
+      "explicit_memory": 0,
+      "peak_sampled_vm_mib": 1969.31,
+      "peak_worker_rss_mib": 580.25
+    },
+    "prior_4096": {
+      "attempts": 50,
+      "signals": 0,
+      "watchdog": 0,
+      "errors": 0,
+      "cert": 50,
+      "feasible": 0,
+      "timeouts": 0,
+      "explicit_memory": 0,
+      "peak_sampled_vm_mib": 1536.49,
+      "peak_worker_rss_mib": 197.54
+    },
+    "prior_0": {
+      "attempts": 50,
+      "signals": 0,
+      "watchdog": 0,
+      "errors": 0,
+      "cert": 50,
+      "feasible": 0,
+      "timeouts": 0,
+      "explicit_memory": 0,
+      "peak_sampled_vm_mib": 1536.49,
+      "peak_worker_rss_mib": 197.44
+    }
+  },
+  "compared": {
+    "reference_matches": 181
+  },
+  "pairs": 180,
+  "difference_in_status": 1,
+  "abnormal_exits": 0,
+  "conclusive_mismatches": 0
+}

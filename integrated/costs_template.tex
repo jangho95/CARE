@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Retrospective estimates for the 337 windows with a separate reseeding budget. All times are totals in seconds. Negative savings indicate added time.}
+\label{tab:offline-cost}
+\begingroup
+\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Solver & Limit & Certified & Check & Avoided & Total & Net saved \\
+ & (ms) & (/337) & (s) & (s) & (s) & (s) \\
+\midrule
+@@DATA@@
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+The check cost sums all 337 solver calls. The avoided cost sums the recorded reseeding times for windows certified by that solver. Their difference (avoided minus check) gives the net saving. Adding the check cost to the reseeding times for uncertified windows gives the policy total. As in main Table~8, these estimates exclude distance preparation and retain the full reseeding allowance per call.
+
+Each column gives the median over three reseeding trials paired with one solver run at 1\,s or three at shorter limits. The combinations reuse observations. For CARE at 1\,s, the estimates exceeded the paired measurements by 0.023--0.034\,s. The calculation excludes shared budgets.
+
+CP-SAT times include model construction. At 1\,s, one worker spent 29.93\,s solving alone and avoided 19.00\,s of reseeding. At 100\,ms, net savings ranged from $-0.32$ to $+0.44$\,s. With eight workers, the full check cost 20.47\,s and avoided 19.46\,s. Counting solver time alone (18.70\,s) would turn that estimated loss into a saving.

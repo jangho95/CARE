@@ -1,0 +1,59 @@
+# W>64 route-certificate-only extension config (section 8.10)
+# correctness/performance report, NOT a gate; no re-judgment of locked results
+
+[maps sha256]
+c8d1b2f24788ed6bd1ccf45065b96b4ce82d65f88c72de750e03e2758637bff0  data/movingai-mapf/warehouse-10-20-10-2-1/warehouse-10-20-10-2-1.map
+56946a2411a64631f4ab7ca8dd17439e619ad066fc1d2bf2fd19516fc24f28dc  data/movingai-mapf/room-64-64-8/room-64-64-8.map
+0702bcc7df0529a819845c5d70050464c0946ae234881f27b9f4202b81f40c83  data/movingai-mapf/random-64-64-20/random-64-64-20.map
+06575cc259ea90e6dad003a72f891ab9f82cc9f5e5de4a5f46b90125a46e5f90  data/movingai-mapf/den520d/den520d.map
+
+[grid]
+4 maps x N{30,60} x W{80,96,128} x seeds 30000-30009 = 240 instances
+seed band 30000-30009 verified unused as demand seeds in all locked
+  artifacts (the '30000' grep hits are the 30000 ms deadline text in
+  scaling_config.txt, not seeds); seed failures non-replaced, disclosed
+rng: master_x(map)=pg_key(0x40D0072026,'X',map_id,0); cell key
+  b=N*1000+W; streams P/Q/C/T/V as in section 8.2 (disjoint from
+  holdout 'H' and scaling 'S')
+
+[scope declaration]
+route-certificate-only W>64 extension: wide seed (execute_routes_w) +
+wide validator + wide root bounds + wide judge (route_judge_g). The
+certify-or-improve loop is NOT exercised; no full-loop W>64 claim.
+
+[wide-mask implementation]
+WMask word-vector (vector<uint64_t>), NOT std::bitset/vector<bool>;
+global masks: allowed(agent mask, N<=64 uint64) / pairbad / A[i] /
+no-good+minimal-conflict / master memo key (std::map<WMask,int>,
+lexicographic). Held-Karp local subsets keep small integer indexing,
+KMAX=20; global target ID vs local HK bit index explicitly separated;
+tail bits canonical 0; ascending-ID iteration; deterministic
+
+[caps]
+judge deadline 1000 ms (HK-internal checks) / KMAX=20 / iter 10000 /
+nodes 5000000; strict effective cap + near_deadline + violation flag
+as v3.26; N=30,W=128 local k>20 -> undecided_hk_limit (NOT a
+global-mask failure)
+
+[pre-execution correctness (route_selftest, all PASS required)]
+W<=64 wide-vs-narrow semantic parity (20 instances x 9 thresholds);
+boundary bits 63/64/65/95/96/127 set/clear/iteration + tail
+canonicalization; W=68 analytic corridors (feasible at L, certified
+at L-1, witness partition/leg-sum/threshold valid); wide determinism.
+Runner-level: fingerprint+U/L recompute abort; cached/cold equality
+abort; witness dup/missing/leg-sum/threshold abort; two-run
+determinism check before promotion (extension_det_check.py)
+
+[success conditions (frozen; no minimum cert/runtime thresholds)]
+240/240 manifest+fingerprint integrity; 0 global-mask failures;
+0 correctness violations; 100% W<=64 parity; every undecided
+classified to an explicit cause (timeout / local KMAX / caps)
+
+[implementation]
+f011d80650a5e071e573e68d2f8f6e348d389e36752e5da372b3c081f324f1e1  src/coverage_lacam2.cpp
+401d386e77acd1ff413a222ec10d9be5c2b98fa127d74734aaff846ac99746e2  bin/coverage_lacam2
+dd8b2cede34ab2968d2182f3c056ab8fa6bab9c74fa9775ccec0ccd36c215cc6  scripts/scaling_report.py
+3b49fb44347742efcc0ea79fd68237ce57a10bf98174747661923777b22b2e8b  scripts/extension_det_check.py
+
+[manifest]
+a86e1465a26fd3dd9bcde0ed28aae75982a6d8325d90aa3bdc6743c8ea09beb7  results/extension/extension_manifest.txt

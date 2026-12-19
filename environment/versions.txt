@@ -1,0 +1,10 @@
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python: Python 3.12.3
+CPU: AMD Ryzen 9 9950X3D (Ubuntu 24.04 / Linux x86_64)
+
+Python solver & analysis packages:
+ortools: 9.15.6755
+highspy: 1.14.0
+numpy: 2.4.4
+scipy: 1.17.1
+matplotlib: 3.10.8

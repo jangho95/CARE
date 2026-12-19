@@ -1,0 +1,11 @@
+/bin/
+/reproduced/
+/TIST/paper/2nd_round/generated_rev2/
+/decisions/bin/
+/fleet40/flow
+/fleet40/route
+/fleet40/reseed_solver
+.venv/
+.venv_rev2/
+__pycache__/
+*.pyc

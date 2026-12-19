@@ -1,0 +1,2 @@
+{"T":7,"raw":"undecided_timeout","t_ms":30046.755456,"query_ms":30037.64044,"lo":6,"hi":8,"nodes":241664,"max_k":8,"hk_calls":257834957,"routes":[]}
+{"fp":"00b443b1f99f2582","lo":6,"hi":8,"term":"undecided_timeout_postcheck","prep_ms":9.114748,"elapsed_ms":30048.954,"rss_mib":40}

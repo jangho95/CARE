@@ -1,0 +1,73 @@
+# Module 1 holdout config manifest (v3.23)
+
+[maps sha256]
+c8d1b2f24788ed6bd1ccf45065b96b4ce82d65f88c72de750e03e2758637bff0  data/movingai-mapf/warehouse-10-20-10-2-1/warehouse-10-20-10-2-1.map
+56946a2411a64631f4ab7ca8dd17439e619ad066fc1d2bf2fd19516fc24f28dc  data/movingai-mapf/room-64-64-8/room-64-64-8.map
+0702bcc7df0529a819845c5d70050464c0946ae234881f27b9f4202b81f40c83  data/movingai-mapf/random-64-64-20/random-64-64-20.map
+06575cc259ea90e6dad003a72f891ab9f82cc9f5e5de4a5f46b90125a46e5f90  data/movingai-mapf/den520d/den520d.map
+
+[seeds]
+demand seeds: 10000-10029 (30 per map; verified unused in all locked CSVs)
+rng keying: master_h(map)=pg_key(0x40D0072026,'H',map_id,0);
+  shuffle 'P'/pool 'Q' = pg_key(master_h,tag,seed,0);
+  window candidates 'C'/'T'/'V' = pg_key(master_h,tag,seed*1000+idx,W);
+  certify-or-improve hint executor 'R' = pg_key(master_h,'R',seed*1000+idx,W)
+  (v3.20 seed/solver stream separation)
+sentinel seeds (smoke only): 9990-9992 (verified unused)
+
+[sample]
+4 maps x 30 seeds x 3 windows = 360 windows; N=30 W=40 TOT=120
+pool recipe: graph-generic (docs/PILOT_SWEEP_DESIGN.md section 8.2, v3.21)
+
+[implementation]
+7a30d877f017cbb454d9fe825283ae5a812a09d19936dbf2733fb325c49968a1  src/coverage_lacam2.cpp
+ac623e11c060ccac245112fe9de341f922c86e59903e5d9c289e135c76ff4026  bin/coverage_lacam2
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+flags: -O2 -std=c++17 -Wall
+tie-breaks/traversal: fail-first min-domain first-scan (t asc), agent asc,
+  forward-check scans t/i asc (v3.20; frozen, no change after holdout)
+
+[caps (v3.20/v3.23)]
+iterations: 10 | whole-loop wall-clock: 1000 ms (re-checked AFTER each judge
+  returns; late results never counted) | candidate horizon: U-1
+judge deadline: 1000 ms absolute (checked every 1024 DFS nodes + per phase)
+HK subset limit: KMAX_HK=20; k>20 -> HK_UNKNOWN -> undecided_hk_limit
+cap outcomes: undecided_timeout / undecided_iteration_cap /
+  undecided_node_cap / undecided_hk_limit / unresolved_nonimproving --
+  caps are NEVER proofs; forced-cap tests in route_selftest
+
+[async execution]
+hardware: AMD Ryzen 9 9950X3D 16-Core Processor
+topology: 16 physical cores x 2 SMT threads; sibling pairs (2k, 2k+1)
+primary affinity: dispatcher=cpu0, verifier=cpu4 (distinct physical cores,
+  non-siblings); verifier = ONE persistent FIFO worker thread pinned for
+  the whole run; sched_getcpu() verified on both threads, mismatch aborts
+sensitivity (non-gating): shared-core run (dispatcher=cpu0, verifier=cpu1)
+  -> separate outputs holdout_raw_shared.csv / holdout_judgment_shared.md
+cached-D contract: judged dst/dtt are pure lookups into the seed pass's
+  P1.D; cold BFS rebuild is a per-window sensitivity check (matrices AND
+  verdict must agree; any mismatch aborts the run)
+time decomposition: queue/enqueue, cold D-build, cached judge, hint
+  planning, validator, end-to-end certificate arrival
+
+[analysis]
+denominators/metrics: docs/PILOT_SWEEP_DESIGN.md sections 8.2/8.3 (2-layer,
+  primary witness-invariant / secondary policy-dependent); success
+  criteria: v3.15 route-relaxation holdout table + v3.20/v3.22 rules
+aggregator: scripts/holdout_aggregate.py <raw> <manifest> <out> <disp> <verif>
+  — deterministic; v3.23 integrity gates BEFORE output: manifest/raw keys
+  match exactly in order, duplicates abort, RUNFAIL=3 windows, expected
+  CPU columns verified, cold_match=1 on all judged rows;
+  cluster=(map,seed), bootstrap B=10000 rng_seed=20260817 percentile 95% CI
+  (auxiliary only); family judgment: Core pooled>=20%, Broad >=3/4
+  families >=20%, evaluable >=30 root-uncertified windows
+runner: coverage_lacam2 holdout_exec <manifest> <out> <disp_cpu> <verif_cpu>
+  (semantic verification: ordering + fingerprint + U/L recompute; abort on
+  any mismatch; writes to the given candidate path WITHOUT promotion)
+joint promotion: make wrapper promotes raw+judgment TOGETHER only after
+  aggregation succeeds; failures leave canonical untouched;
+  no seed addition/removal after freeze; small families reported as
+  'not sufficiently evaluable'
+
+[manifest]
+3ad749eb7d767b2e45deecaa35aada5d8ea294c05a81c90cf0fbf960402ba691  results/holdout/holdout_manifest.txt
